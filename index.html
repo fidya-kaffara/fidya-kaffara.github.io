@@ -269,8 +269,8 @@ details small{display:block;margin-top:10px;font-size:15px;color:#8b6c4c}
       </div>
       <div>
         <div class="sum" aria-live="polite"><small id="what"></small><span id="total"></span></div>
-        <div class="row"><a class="btn b1 go" href="https://t.me/plovegypt?direct" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b2 go" href="https://ig.me/m/fidya.kaffara" target="_blank" rel="noopener">Заказать в Instagram</a></div>
-        <p class="hint" id="note" role="status">Заявка скопируется сама. В переписке вставьте её и отправьте.</p>
+        <div class="row"><a class="btn b1 go" id="tg" href="https://t.me/Plove_gypt" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b2 go" href="https://ig.me/m/fidya.kaffara" target="_blank" rel="noopener">Заказать в Instagram</a></div>
+        <p class="hint" id="note" role="status">В Telegram заявка уже будет в сообщении. Для Instagram она скопируется: вставьте её и отправьте.</p>
       </div>
     </div>
   </div>
@@ -365,7 +365,8 @@ details small{display:block;margin-top:10px;font-size:15px;color:#8b6c4c}
   function amount(){return Math.min(999,Math.max(1,parseInt(n.value,10)||1))}
   function names(c){return k==='f'?c+' '+word(c,['день','дня','дней']):k==='k'?c+' '+word(c,['клятва','клятвы','клятв'])+', '+c*10+' порций':k==='s'?c+' '+word(c,['порция','порции','порций']):c+' '+word(c,['ифтар','ифтара','ифтаров'])}
   function money(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽'}
-  function draw(){var c=amount();$('#nl').textContent=K[k][0];$('#hint').textContent=K[k][3];$('#what').textContent=K[k][2]+': '+names(c);$('#total').textContent=money(c*K[k][1])}
+  function order(){return 'Ассаляму алейкум! Хочу заказать. '+K[k][2]+': '+names(amount())+', '+money(amount()*K[k][1])+'.'}
+  function draw(){var c=amount();$('#tg').href='https://t.me/Plove_gypt?text='+encodeURIComponent(order().replace(/\u00a0/g,' '));$('#nl').textContent=K[k][0];$('#hint').textContent=K[k][3];$('#what').textContent=K[k][2]+': '+names(c);$('#total').textContent=money(c*K[k][1])}
   all('.seg button').forEach(function(b){b.onclick=function(){k=b.dataset.k;n.value=K[k][4];all('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()}});
   $('#mi').onclick=function(){n.value=Math.max(1,amount()-1);draw()};$('#pl').onclick=function(){n.value=Math.min(999,amount()+1);draw()};
   n.oninput=draw;n.onblur=function(){n.value=amount();draw()};draw();
@@ -378,8 +379,7 @@ details small{display:block;margin-top:10px;font-size:15px;color:#8b6c4c}
     return ok}
   all('.go').forEach(function(b){b.addEventListener('click',function(){
     n.value=amount();draw();
-    var t='Ассаляму алейкум! Хочу заказать. '+K[k][2]+': '+names(amount())+', '+money(amount()*K[k][1])+'.';
-    if(copy(t))$('#note').textContent='Заявка скопирована. В переписке вставьте её и отправьте.'})});
+    if(copy(order()))$('#note').textContent=b.id==='tg'?'Заявка уже в сообщении, осталось отправить. Если её там нет, вставьте: она скопирована.':'Заявка скопирована. В переписке вставьте её и отправьте.'})});
 })();
 </script>
 </body>
