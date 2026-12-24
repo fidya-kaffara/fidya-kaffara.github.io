@@ -304,7 +304,9 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
   var steps=0,going=false;addEventListener('hashchange',function(){steps=Math.max(0,steps+(going?-1:1));going=false;go()});
   $('#back').onclick=function(e){if(steps>0){e.preventDefault();going=true;history.back()}};
   // расчёт и заявка
-  var K={f:['Пропущенных дней',280,'Фидья',10,[5,10,30]],k:['Нарушенных клятв',2800,'Каффара за клятву',1,[]],s:['Порций',280,'Садака',5,[1,5,10]],i:['Ифтаров',300,'Ифтар, Рамадан 2027',10,[1,10,30]]};
+  var HI='Ассаляму алейкум ва рахматуллахи ва баракатух';
+  all('a[href="'+TG+'"]').forEach(function(a){a.href=TG+'?text='+encodeURIComponent(HI+'! ')});
+  var K={f:['Пропущенных дней',280,'Фидья',10,[5,10,30],'фидью'],k:['Нарушенных клятв',2800,'Каффара за клятву',1,[],'каффару за клятву'],s:['Порций',280,'Садака',5,[1,5,10],'садаку'],i:['Ифтаров',300,'Ифтар, Рамадан 2027',10,[1,10,30],'ифтар на Рамадан 2027']};
   function word(x,a){var d=x%10,h=x%100;return a[(h>10&&h<20)?2:d===1?0:(d>1&&d<5)?1:2]}
   function names(k,c){return k==='f'?c+' '+word(c,['день','дня','дней']):k==='k'?c+' '+word(c,['клятва','клятвы','клятв'])+', '+c*10+' порций':k==='s'?c+' '+word(c,['порция','порции','порций']):c+' '+word(c,['ифтар','ифтара','ифтаров'])}
   function money(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
@@ -318,7 +320,7 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
       +'<div class="sum" aria-live="polite"><small></small><span></span></div><div class="stack"><a class="btn b1 tg" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b2 ig" target="_blank" rel="noopener" href="'+IG+'">Заказать в Instagram</a></div><p class="note" role="status">В Telegram заявка уже будет в сообщении. Для Instagram она скопируется: вставьте её и отправьте.</p>';
     var n=$('input',box),note=$('.note',box);
     function v(){return Math.min(999,Math.max(1,parseInt(n.value,10)||1))}
-    function text(){return 'Ассаляму алейкум! Хочу заказать. '+c[2]+': '+names(k,v())+', '+money(v()*c[1])+'.'}
+    function text(){return HI+'! Хочу заказать '+c[5]+': '+names(k,v())+', '+money(v()*c[1])}
     function draw(){$('.sum small',box).textContent=c[2]+': '+names(k,v());$('.sum span',box).textContent=money(v()*c[1]).replace(/ /g,'\u00a0');$('.tg',box).href=TG+'?text='+encodeURIComponent(text());
       all('.quick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.q===v())})}
     function set(x){n.value=x;n.value=v();draw()}
