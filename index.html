@@ -17,369 +17,294 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --sand:#F6ECDA; --sand2:#EBDABB; --paper:#FFFBF2; --ink:#3B2516; --soft:#6E5238; --date:#5A3A22; --deep:#2C1A0E; --honey:#C9973F;
-  --disp:Unbounded,"Arial Black",sans-serif; --body:Manrope,system-ui,-apple-system,sans-serif;
-  --gut:clamp(20px,5vw,64px); --r:clamp(26px,3vw,40px); color-scheme:light;
-}
+:root{--sand:#F6ECDA;--sand2:#EBDABB;--paper:#FFFBF2;--ink:#3B2516;--soft:#6E5238;--date:#5A3A22;--deep:#2C1A0E;--honey:#C9973F;--line:rgba(90,58,34,.2);
+ --disp:Unbounded,"Arial Black",sans-serif;--body:Manrope,system-ui,-apple-system,sans-serif;--r:28px;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{background:var(--sand);color:var(--ink);font:500 clamp(17px,1.25vw,20px)/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--sand);color:var(--ink);font:500 18px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(32px,5.2vw,72px)}
-h3{font-size:clamp(21px,2vw,28px);line-height:1.2;letter-spacing:-.025em}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(31px,5vw,54px)}h1:focus{outline:0}
+h2{font-size:clamp(22px,2.6vw,30px);margin-top:52px}
+h3{font-size:19px;line-height:1.25;letter-spacing:-.025em}
 p{text-wrap:pretty}
-.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
-section{padding:clamp(84px,12vw,170px) 0}
-.lead{font-size:clamp(19px,1.7vw,24px);line-height:1.5;color:var(--soft);max-width:34em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;font:700 17px/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-.b1{background:var(--date);color:var(--sand)} .b1:hover{background:var(--deep)}
-.b2{background:rgba(90,58,34,.1);color:var(--ink)} .b2:hover{background:rgba(90,58,34,.18)}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-:focus-visible{outline:3px solid var(--honey);outline-offset:4px;border-radius:12px}
-
-/* шапка */
-.nav{position:fixed;inset:0 0 auto;z-index:20;padding:calc(12px + env(safe-area-inset-top)) var(--gut) 12px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(246,236,218,.82);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px)}
-.nav b{font:600 16px/1 var(--disp);letter-spacing:-.03em}
-.nav nav{display:flex;gap:28px;font-weight:600;font-size:15px}
-.nav nav a{text-decoration:none;opacity:.75}.nav nav a:hover{opacity:1}
-.nav .btn{min-height:42px;padding:0 20px;font-size:15px}
-
-/* первый экран */
-.hero{min-height:100svh;padding:110px 0 60px;display:flex;align-items:center}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,80px);align-items:center;width:100%}
-h1{font-size:clamp(35px,4.7vw,78px);line-height:1.06}
-.nb{white-space:nowrap}
-h1 span{display:block}
-h1 .two{color:#A06A2A}
-.hero .lead{margin:28px 0 36px}
-.screen{position:relative;border-radius:clamp(30px,4vw,54px);overflow:hidden;aspect-ratio:9/15.4;background:var(--sand2);box-shadow:0 50px 120px -30px rgba(74,44,20,.5)}
-.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
-.screen video.on{opacity:1}
-.screen::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(180deg,rgba(30,16,6,0),rgba(30,16,6,.6));pointer-events:none}
-.path .screen::after{display:none}
-.screen p{z-index:1;position:absolute;left:22px;right:22px;bottom:22px;font-weight:700;font-size:16px;line-height:1.35;color:#FFF6E4;text-shadow:0 1px 14px rgba(20,10,2,.8)}
-
-/* путь порции */
-.path{padding:0;background:var(--deep);color:#F6E9D2}
-.path .wrap{display:grid;grid-template-columns:1fr .82fr;gap:clamp(24px,6vw,100px)}
-.stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;order:2}
-.stick .screen{width:min(100%,calc((100svh - 150px)*.585));margin:0 auto;box-shadow:none;background:#1d1008}
-.steps{padding:32svh 0 36svh}
-.step{min-height:62svh;display:flex;flex-direction:column;justify-content:center;opacity:.26;transition:opacity .5s}
-.step.on{opacity:1}
-.step h3{font-size:clamp(32px,4.6vw,64px);line-height:1.06;letter-spacing:-.04em}
-.step p{margin-top:16px;color:#D9C3A0;max-width:24em;font-size:clamp(17px,1.5vw,21px)}
-.path .intro{grid-column:1/-1;padding-top:clamp(84px,12vw,170px)}
-.path .intro h2{max-width:13em}
-
-/* рамадан */
-.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;margin-top:clamp(40px,6vw,80px)}
-.yr{border-radius:var(--r);padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;background:var(--paper)}
-.yr strong{font:700 clamp(38px,8vw,120px)/.95 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.yr span{font-weight:700;color:var(--soft)}
-.y1{height:clamp(200px,27vw,340px)}.y2{height:clamp(255px,36.5vw,460px);background:#E4C894}.y3{height:clamp(310px,45vw,570px);background:var(--date);color:var(--sand)}
-.y3 span{color:#E2CBA4}.y3 strong{font-size:clamp(25px,4.3vw,64px);line-height:1.05}
-
-/* что можно заказать */
-.kinds{margin-top:clamp(36px,5vw,64px);border-top:1.5px solid rgba(90,58,34,.22)}
-.kind{display:grid;grid-template-columns:.8fr 1.5fr auto;gap:12px 40px;padding:34px 0;border-bottom:1.5px solid rgba(90,58,34,.22);align-items:baseline}
-.kind p{color:var(--soft)}
-.kind b{font:600 clamp(19px,1.7vw,24px)/1.2 var(--disp);letter-spacing:-.03em;white-space:nowrap}
-.calc{margin-top:clamp(40px,6vw,80px);background:var(--paper);border-radius:var(--r);padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sand);border-radius:20px;padding:5px;margin:26px 0 30px}
-.seg button{min-height:48px;border:0;background:none;border-radius:16px;font:700 15px/1 var(--body);color:var(--soft);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--date);color:var(--sand)}
-.cnt{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.cnt label{font-weight:700}
-.stp{display:flex;align-items:center;gap:8px}
-.stp button{width:52px;height:52px;border-radius:18px;border:0;background:var(--sand);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.lead{color:var(--soft);font-size:clamp(18px,1.6vw,20px);margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:999px;font:700 18px/1.1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:active,.pick a:active{transform:scale(.98)}
+.b1{background:var(--date);color:var(--sand)}.b1:hover{background:var(--deep)}
+.b2{background:rgba(90,58,34,.1)}.b2:hover{background:rgba(90,58,34,.18)}
+.stack{display:grid;gap:12px;margin-top:26px}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:14px}
+.ch{width:20px;flex:none;color:#A06A2A}
+.nav{position:sticky;top:0;z-index:5;background:var(--sand);padding-top:env(safe-area-inset-top)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.nav b a{font:600 16px/1 var(--disp);letter-spacing:-.03em;text-decoration:none}
+.back{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:48px;padding-right:12px}
+.back .ch{transform:rotate(180deg)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+section{padding:18px 0 72px}
+/* главная */
+.two{color:#A06A2A;display:block}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.pick a{background:var(--date);color:var(--sand);border-radius:var(--r);padding:20px 18px;min-height:112px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:background .2s,transform .2s}
+.pick a:hover{background:var(--deep)}
+.pick strong{font:600 clamp(20px,3vw,26px)/1.1 var(--disp);letter-spacing:-.04em}
+.pick span{color:#EAD7B4;font-size:16px;line-height:1.35;font-weight:600}
+.ask{font:600 19px/1.2 var(--disp);letter-spacing:-.03em;margin-top:28px}
+.menu{margin-top:44px;border-top:1.5px solid var(--line)}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1.5px solid var(--line);text-decoration:none}
+.menu strong{display:block;font:600 19px/1.3 var(--disp);letter-spacing:-.03em}
+.menu span span{color:var(--soft);font-size:16px}
+.pic{width:100%;border-radius:var(--r);object-fit:cover;aspect-ratio:16/11;margin-top:44px;background:var(--sand2)}
+/* карточки */
+.card{background:var(--paper);border-radius:var(--r);padding:26px 22px;margin-top:22px}
+.card.dark{background:var(--date);color:var(--sand)}.card.dark p{color:#EAD7B4}
+.card p{color:var(--soft);margin-top:8px}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cnt label{font-weight:700;line-height:1.3}
+.stp{display:flex;align-items:center}
+.stp button{width:54px;height:54px;border-radius:18px;border:0;background:var(--sand);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .stp button:hover{background:var(--sand2)}
-.stp input{width:92px;height:52px;border:0;background:none;text-align:center;font:600 28px/1 var(--disp);color:var(--ink);letter-spacing:-.04em;appearance:textfield;-moz-appearance:textfield}
+.stp input{width:78px;height:54px;border:0;background:none;text-align:center;font:600 28px/1 var(--disp);color:var(--ink);letter-spacing:-.04em;appearance:textfield;-moz-appearance:textfield}
 .stp input::-webkit-inner-spin-button{display:none}
-.hint{margin-top:22px;font-size:16px;line-height:1.5;color:var(--soft);min-height:4.6em}
-.sum{font:700 clamp(46px,7vw,104px)/1 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sum small{display:block;font:600 17px/1.4 var(--body);letter-spacing:0;color:var(--soft);margin-bottom:12px;white-space:normal}
-.calc .row{margin-top:28px}
-
-/* отчёты */
-.reps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(36px,5vw,64px)}
-.rep{text-decoration:none;display:block}
-.rep img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
-.rep strong{display:block;font:600 clamp(26px,3vw,42px)/1.1 var(--disp);letter-spacing:-.045em;margin-top:20px}
-.rep span{color:var(--soft);font-weight:600}
-.rep:hover img{filter:brightness(1.05)}
-
-/* отзыв */
-.review{background:var(--sand2)}
-.bub{background:var(--paper);border-radius:44px 44px 44px 12px;padding:clamp(30px,5vw,72px);max-width:980px;box-shadow:0 40px 90px -40px rgba(74,44,20,.4)}
-.bub p{font-size:clamp(23px,3.2vw,42px);line-height:1.34;font-weight:600;letter-spacing:-.015em}
-.bub p + p{margin-top:.7em}
-.from{margin-top:26px;color:var(--soft);font-weight:600}
-
-/* доверие */
-.trust{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,100px);align-items:start}
-.trust .pic{position:sticky;top:110px;border-radius:var(--r);overflow:hidden}
-.trust .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.fact{padding:30px 0;border-top:1.5px solid rgba(90,58,34,.22)}
-.fact:first-of-type{margin-top:44px}
-.fact p{margin-top:10px;color:var(--soft)}
-.fact.key{background:var(--date);color:var(--sand);border:0;border-radius:var(--r);padding:34px clamp(24px,3vw,40px);margin:44px 0 26px}
-.fact.key p{color:#EAD7B4}
-
-/* как заказать */
-.how ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(36px,5vw,64px);counter-reset:n}
-.how li{background:var(--paper);border-radius:var(--r);padding:clamp(26px,2.8vw,40px);counter-increment:n}
-.how li::before{content:counter(n);display:block;font:600 22px/1 var(--disp);color:#A06A2A;margin-bottom:clamp(40px,6vw,90px)}
-.how li p{color:var(--soft);margin-top:10px}
-
-/* вопросы */
-details{border-top:1.5px solid rgba(90,58,34,.22);padding:26px 0}
-details:last-of-type{border-bottom:1.5px solid rgba(90,58,34,.22)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;font:600 clamp(19px,1.9vw,26px)/1.25 var(--disp);letter-spacing:-.03em}
-summary::-webkit-details-marker{display:none}
-summary svg{flex:none;width:22px;transition:transform .25s}
+.quick{display:flex;gap:8px;margin-top:18px}
+.quick button{flex:1;min-height:46px;border:0;border-radius:16px;background:var(--sand);font:700 16px/1 var(--body);color:var(--ink);cursor:pointer}
+.quick button[aria-pressed=true]{background:var(--sand2)}
+.sum{font:700 clamp(46px,9vw,72px)/1 var(--disp);letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:26px}
+.sum small{display:block;font:600 17px/1.4 var(--body);letter-spacing:0;color:var(--soft);margin-bottom:8px;white-space:normal}
+.note{font-size:16px;line-height:1.45}
+ol.next{list-style:none;counter-reset:n;margin-top:18px}
+ol.next li{counter-increment:n;display:flex;gap:16px;padding:12px 0}
+ol.next li::before{content:counter(n);font:600 20px/1.4 var(--disp);color:#A06A2A;min-width:20px}
+/* строки */
+.rows{margin-top:22px;border-top:1.5px solid var(--line)}
+.rows>div,.rows>a{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1.5px solid var(--line);text-decoration:none}
+.rows b{font:600 20px/1.2 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+.fact{padding:22px 0;border-bottom:1.5px solid var(--line)}
+.fact p,.txt p{margin-top:6px;color:var(--soft)}
+ul.dots{margin:14px 0 0 1.1em;color:var(--soft)}ul.dots li{margin-top:6px}
+.yrs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.yrs a{background:var(--paper);border-radius:var(--r);padding:22px 18px;text-decoration:none}
+.yrs strong{display:block;font:700 clamp(40px,9vw,64px)/1 var(--disp);letter-spacing:-.06em}
+.yrs span{display:block;margin-top:10px;color:var(--soft);font-weight:600;font-size:16px}
+.yrs a+a{background:#E4C894}.yrs a+a span{color:var(--ink)}
+.reps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.reps a{text-decoration:none}.reps img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;background:var(--sand2)}
+.reps strong{display:block;font:600 19px/1.2 var(--disp);letter-spacing:-.04em;margin-top:12px}.reps span{color:var(--soft);font-size:16px}
+.film{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none}
+.film::-webkit-scrollbar{display:none}
+.film figure{flex:0 0 min(66vw,270px);scroll-snap-align:start}
+.film video{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:var(--r);background:var(--sand2)}
+.film figcaption{margin-top:12px;color:var(--soft);font-size:16px;line-height:1.4}.film figcaption b{display:block;color:var(--ink);font:600 18px/1.4 var(--disp);letter-spacing:-.03em}
+.who{border-radius:var(--r);padding:24px 22px;margin-top:12px;background:var(--paper)}
+.who.f{background:#E4C894}.who ul{margin:12px 0 0 1.1em}.who li{margin-top:6px}
+details{border-bottom:1.5px solid var(--line)}details:first-of-type{border-top:1.5px solid var(--line);margin-top:20px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;font-weight:700;line-height:1.35;padding:18px 0}
+summary::-webkit-details-marker{display:none}summary svg{flex:none;width:20px;color:#A06A2A;transition:transform .2s}
 details[open] summary svg{transform:rotate(180deg)}
-details p{margin-top:16px;max-width:44em;color:var(--soft)}
-details small{display:block;margin-top:10px;font-size:15px;color:#8b6c4c}
-
-/* финал */
-.end{position:relative;color:#FFF6E4;background:var(--deep) url(media/sky.jpg) center 30%/cover;min-height:92svh;display:flex;align-items:flex-end}
-.end::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,26,14,.1),rgba(44,26,14,.82))}
-.end .wrap{position:relative;width:100%}
-.end h2{font-size:clamp(38px,7.4vw,112px);max-width:10em}
-.end .lead{color:#F3E2C4;margin:24px 0 34px}
-.end .b1{background:#F6ECDA;color:var(--ink)} .end .b1:hover{background:#fff}
-.end .b2{background:rgba(255,246,228,.18);color:#FFF6E4;backdrop-filter:blur(10px)} .end .b2:hover{background:rgba(255,246,228,.3)}
-.end footer{margin-top:clamp(50px,8vw,110px);padding-top:24px;border-top:1px solid rgba(255,246,228,.28);display:flex;gap:12px 32px;flex-wrap:wrap;font-weight:600;font-size:16px}
-.end footer a{text-underline-offset:5px}
-
-@media(max-width:860px){
-  .nav nav{display:none}
-  .hero{padding-top:92px}
-  .hero .wrap{grid-template-columns:1fr}
-  .hero .screen{aspect-ratio:1/1.12}
-  .hero .btn{flex:1 1 auto}
-  .path .wrap{display:block}
-  .stick{top:0;margin:0 calc(var(--gut)*-1);padding-left:var(--gut);padding-right:var(--gut);height:58svh;align-items:flex-end;padding-top:74px;z-index:2;background:var(--deep)}
-  .stick .screen{width:100%;height:100%;aspect-ratio:auto;border-radius:30px}
-  .steps{padding:4svh 0 14svh}
-  .step{min-height:40svh;justify-content:flex-start;padding-top:28px}
-  .path .intro{padding-bottom:20px}
-  .years{gap:8px;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.15fr)}
-  .y1 strong,.y2 strong{font-size:min(8.6vw,38px)}.y3 strong{font-size:min(5.4vw,25px)}
-  .yr{padding:16px 14px;border-radius:24px}
-  .yr span{font-size:14px;line-height:1.3}
-  .kind{grid-template-columns:1fr auto;padding:26px 0}
-  .kind p{grid-column:1/-1;grid-row:2}
-  .calc,.trust,.reps,.how ol{grid-template-columns:minmax(0,1fr)}
-  .seg{grid-template-columns:1fr 1fr}
-  .cnt{gap:8px}.stp{gap:0}.stp button{width:46px;height:48px}.stp input{width:70px}
-  .trust .pic{position:static}
-  .trust .pic img{aspect-ratio:1}
-  .reps{gap:44px}
-  .how li::before{margin-bottom:26px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+details p{color:var(--soft);padding-bottom:12px}details p:last-child{padding-bottom:22px}
+.src{font-size:16px;line-height:1.45;color:var(--soft);margin-top:18px}
+footer{background:var(--deep);color:#F3E2C4;padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:16px}
+footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
+@media(max-width:480px){.cnt label{font-size:16px}.stp button{width:46px;height:50px}.stp input{width:62px;font-size:25px}.reps{grid-template-columns:1fr 1fr}.reps a:first-child{grid-column:1/-1}.reps a:first-child img{aspect-ratio:16/11}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="nav">
-  <b>Фидья и каффара</b>
-  <nav aria-label="Разделы"><a href="#path">Как готовим</a><a href="#order">Что можно заказать</a><a href="#reports">Отчёты</a><a href="#trust">Доверие</a></nav>
-  <a class="btn b1" href="#write">Написать</a>
-</header>
-
+<header class="nav"><div class="wrap"><b id="brand"><a href="#home">Фидья и каффара</a></b><a class="back" id="back" href="#home" hidden><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg>Назад</a><a class="btn b1" href="https://t.me/Plove_gypt" target="_blank" rel="noopener">Написать</a></div></header>
 <main>
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1><span>Вы отправляете 280&nbsp;₽.</span><span class="two">В Каире <i class="nb" style="font-style:normal">кто-то</i> ужинает.</span></h1>
-      <p class="lead">Почти два года готовим еду и раздаём её нуждающимся студентам и семьям. Фидья, каффара, садака и ифтары. После каждой готовки показываем отчёт.</p>
-      <div class="row"><a class="btn b1" href="#order">Посчитать сумму</a><a class="btn b2" href="#path">Посмотреть путь порции</a></div>
+<section id="s-home" data-s="home">
+<div class="wrap">
+<h1 tabindex="-1">Вы отправляете 280&nbsp;₽. <span class="two">В Каире <span style="white-space:nowrap">кто-то</span> ужинает.</span></h1>
+<p class="ask">Что вам нужно?</p>
+<div class="pick">
+<a href="#fidya"><strong>Фидья</strong><span>за пропущенный пост</span></a>
+<a href="#kaffara"><strong>Каффара</strong><span>за нарушенную клятву</span></a>
+<a href="#sadaka"><strong>Садака</strong><span>накормить от себя</span></a>
+<a href="#iftar"><strong>Ифтар</strong><span>Рамадан 2027</span></a>
+</div>
+<nav class="menu" aria-label="О нас">
+<a href="#about"><span><strong>Кто мы</strong><span>Кормим нуждающихся с января 2025</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a>
+<a href="#prices"><span><strong>Цены</strong><span>280 ₽ за порцию, что входит</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a>
+<a href="#reports"><span><strong>Отчёты</strong><span>Сколько раздали и когда</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a>
+<a href="#questions"><span><strong>Вопросы о посте</strong><span>Когда поститься, а когда кормить</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a>
+<a href="#pay"><span><strong>Оплата</strong><span>Как перевести и как не ошибиться</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a>
+</nav>
+<img class="pic" src="media/box.jpg" alt="Готовая порция: рис с курицей и салат" loading="lazy">
+</div>
+</section>
+<section id="s-fidya" data-s="fidya">
+<div class="wrap">
+<h1 tabindex="-1">Фидья</h1>
+<p class="lead">Для пожилых и тех, чья болезнь уже не пройдёт. За каждый пропущенный день кормят одного нуждающегося.</p>
+<div class="calc" data-calc="f"></div><div class="menu" style="margin-top:28px"><a href="#questions"><span><strong>Не уверены, что вам нужна фидья?</strong><span>Если можете поститься, дни восполняют постом. Проверьте свой случай</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a></div>
+<h2>Что будет дальше</h2>
+<ol class="next"><li>Ответим вам лично и пришлём реквизиты.</li><li>Приготовим и раздадим порции в Каире.</li><li>Пришлём отчёт: дата, фото или видео, число порций.</li></ol>
+</div>
+</section>
+<section id="s-kaffara" data-s="kaffara">
+<div class="wrap">
+<h1 tabindex="-1">Каффара</h1>
+<p class="lead">За нарушенную клятву кормят десять нуждающихся. Каждому своя порция, поэтому одна клятва: 10 порций.</p>
+<div class="calc" data-calc="k"></div><div style="height:8px"></div><details><summary>А если нет возможности накормить?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Можно одеть десять нуждающихся. Кто не может ни накормить, ни одеть, постится три дня.</p><p>Коран, 5:89.</p></details><details><summary>Каффара за близость днём в Рамадан<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Порядок такой: освободить раба. Если это невозможно, поститься два месяца подряд. Если и это не по силам, накормить 60 нуждающихся. Пропущенный день тоже восполняют.</p><p>60 порций: 16&nbsp;800&nbsp;₽. Напишите нам, посчитаем вместе. Аль-Бухари, 1936. Муслим, 1111.</p></details>
+<h2>Что будет дальше</h2>
+<ol class="next"><li>Ответим вам лично и пришлём реквизиты.</li><li>Приготовим и раздадим порции в Каире.</li><li>Пришлём отчёт: дата, фото или видео, число порций.</li></ol>
+</div>
+</section>
+<section id="s-sadaka" data-s="sadaka">
+<div class="wrap">
+<h1 tabindex="-1">Садака</h1>
+<p class="lead">Любое число порций: от себя, от родителей, от семьи. Горячая еда для семей и студентов в Каире.</p>
+<div class="calc" data-calc="s"></div>
+<h2>Что будет дальше</h2>
+<ol class="next"><li>Ответим вам лично и пришлём реквизиты.</li><li>Приготовим и раздадим порции в Каире.</li><li>Пришлём отчёт: дата, фото или видео, число порций.</li></ol>
+</div>
+</section>
+<section id="s-iftar" data-s="iftar">
+<div class="wrap">
+<h1 tabindex="-1">Ифтар</h1>
+<p class="lead">Рамадан 2027, запись уже открыта. Рис с курицей, салат, вода и финики для того, кто постился весь день.</p>
+<div class="calc" data-calc="i"></div><p class="src">«Кто накормит постящегося, получит такую же награду, как он». Ат-Тирмизи, 807.</p>
+<h2>Что будет дальше</h2>
+<ol class="next"><li>Ответим вам лично и пришлём реквизиты.</li><li>Приготовим и раздадим порции в Каире.</li><li>Пришлём отчёт: дата, фото или видео, число порций.</li></ol>
+</div>
+</section>
+<section id="s-about" data-s="about">
+<div class="wrap">
+<h1 tabindex="-1">Кто мы</h1>
+<p class="lead">С января 2025 года кормим нуждающихся в Каире: готовим горячую еду и раздаём её семьям и студентам. Раздали больше 4000 порций.</p>
+<p class="lead">Через нас можно передать фидью, каффару, садаку и ифтар для постящихся.</p>
+<h2>Как мы готовим</h2>
+<div class="film"><figure><video data-src="media/p1.mp4" poster="media/p1.jpg" preload="none" muted loop playsinline></video><figcaption><b>Овощи</b>Помидоры и огурцы режем на свежий салат.</figcaption></figure><figure><video data-src="media/p2.mp4" poster="media/p2.jpg" preload="none" muted loop playsinline></video><figcaption><b>Лук</b>С него начинается большой казан.</figcaption></figure><figure><video data-src="media/p3.mp4" poster="media/p3.jpg" preload="none" muted loop playsinline></video><figcaption><b>Курица</b>Обжариваем, пока не появится корочка.</figcaption></figure><figure><video data-src="media/p4.mp4" poster="media/p4.jpg" preload="none" muted loop playsinline></video><figcaption><b>Морковь</b>Режем соломкой и засыпаем прямо к курице.</figcaption></figure><figure><video data-src="media/p5.mp4" poster="media/p5.jpg" preload="none" muted loop playsinline></video><figcaption><b>Рис</b>Доходит на пару под плотной тканью.</figcaption></figure><figure><video data-src="media/p6.mp4" poster="media/p6.jpg" preload="none" muted loop playsinline></video><figcaption><b>Контейнер</b>Каждому своя порция: рис с курицей и салат.</figcaption></figure><figure><video data-src="media/p7.mp4" poster="media/p7.jpg" preload="none" muted loop playsinline></video><figcaption><b>Каир</b>И горячий ужин уезжает к тем, кто его ждёт.</figcaption></figure></div>
+<h2>Как мы работаем</h2>
+<div class="fact"><h3>Показываем каждую готовку</h3><p>Дата, фото или видео, число порций и на что они пошли.</p></div>
+<div class="fact"><h3>Говорим, если платить не нужно</h3><p>Можете восполнить пост сами? Тогда фидья его не заменит, и мы так и скажем.</p></div>
+<div class="fact"><h3>Не снимаем лица</h3><p>Человеку не должно быть неловко за то, что ему помогли.</p></div>
+<div class="fact"><h3>Мужчинам отвечает мужчина, женщинам женщина</h3><p>Можно спокойно спросить о своём случае.</p></div>
+<h2>Сообщение после ужина</h2>
+<div class="card"><p style="color:var(--ink);font-weight:600;margin:0">Такая сытная большая порция, а главное, как вкуснооо</p><p style="color:var(--ink);font-weight:600">Я и то ужинала, но перед твоим пловом не устояла и половину съела</p><p class="note">Написала та, кому досталась порция. Январь 2025, имя не публикуем.</p></div>
+<h2>Где мы</h2><p class="lead">Каир, Египет. Здесь закупаем продукты, готовим и раздаём.</p>
+</div>
+</section>
+<section id="s-prices" data-s="prices">
+<div class="wrap">
+<h1 tabindex="-1">Цены</h1>
+<div class="rows">
+<a href="#fidya"><span>Фидья, один день</span><b>280&nbsp;₽</b></a>
+<a href="#kaffara"><span>Каффара за клятву, 10 порций</span><b>2&nbsp;800&nbsp;₽</b></a>
+<a href="#sadaka"><span>Садака, одна порция</span><b>280&nbsp;₽</b></a>
+<a href="#iftar"><span>Ифтар в Рамадан 2027</span><b>300&nbsp;₽</b></a>
+</div>
+<h2>Что в порции</h2><p class="lead">Рис с курицей и салат. В ифтар добавляем воду и финики.</p>
+<h2>Что уже входит в цену</h2>
+<ul class="dots"><li>закупка продуктов</li><li>работа повара</li><li>приготовление</li><li>упаковка</li><li>раздача нуждающимся</li></ul>
+</div>
+</section>
+<section id="s-reports" data-s="reports">
+<div class="wrap">
+<h1 tabindex="-1">Отчёты</h1>
+<p class="lead">С января 2025 года раздали больше 4000 порций. Нажмите на число, чтобы открыть отчёт в Telegram.</p>
+<h2>Ифтары в Рамадан</h2>
+<div class="yrs" style="margin-top:20px"><a  href="https://t.me/plovegypt/118" target="_blank" rel="noopener"><strong>600</strong><span>Рамадан 2025</span></a><a  href="https://t.me/plovegypt/298" target="_blank" rel="noopener"><strong>811</strong><span>Рамадан 2026</span></a></div>
+<p class="lead">Самый большой вечер был 17 марта 2026: 76 ифтаров.</p>
+<h2>Декабрь 2026, три готовки, 188 порций</h2>
+<div class="reps">
+      <a href="https://t.me/plovegypt/410" target="_blank" rel="noopener"><img src="media/r0612.jpg" alt="Контейнеры с рисом и салат в пакетах, готовка 6 декабря" loading="lazy"><strong>62 порции</strong><span>6 декабря 2026</span></a>
+      <a href="https://t.me/plovegypt/438" target="_blank" rel="noopener"><img src="media/r1212.jpg" alt="Готовые порции, готовка 12 декабря" loading="lazy"><strong>65 порций</strong><span>12 декабря 2026</span></a>
+      <a href="https://t.me/plovegypt/449" target="_blank" rel="noopener"><img src="media/r2012.jpg" alt="Готовые порции, готовка 20 декабря" loading="lazy"><strong>61 порция</strong><span>20 декабря 2026</span></a>
     </div>
-    <div class="screen" id="hs">
-      <video class="on" src="media/hero1.mp4" poster="media/hero1.jpg" muted loop playsinline autoplay></video>
-      <video data-src="media/hero3.mp4" poster="media/hero3.jpg" muted loop playsinline></video>
-      <video data-src="media/hero2.mp4" poster="media/hero2.jpg" muted loop playsinline></video>
-      <p>Снято на нашей кухне в Каире</p>
-    </div>
-  </div>
+<div class="stack"><a class="btn b2" href="https://t.me/plovegypt" target="_blank" rel="noopener">Все отчёты в канале</a></div>
+</div>
 </section>
-
-<section class="path" id="path">
-  <div class="wrap">
-    <div class="intro"><h2>Путь одной порции</h2></div>
-    <div class="stick"><div class="screen" id="ps">
-      <video class="on" data-src="media/p1.mp4" poster="media/p1.jpg" muted loop playsinline></video>
-      <video data-src="media/p2.mp4" poster="media/p2.jpg" muted loop playsinline></video>
-      <video data-src="media/p3.mp4" poster="media/p3.jpg" muted loop playsinline></video>
-      <video data-src="media/p4.mp4" poster="media/p4.jpg" muted loop playsinline></video>
-      <video data-src="media/p5.mp4" poster="media/p5.jpg" muted loop playsinline></video>
-      <video data-src="media/p6.mp4" poster="media/p6.jpg" muted loop playsinline></video>
-      <video data-src="media/p7.mp4" poster="media/p7.jpg" muted loop playsinline></video>
-    </div></div>
-    <div class="steps">
-      <div class="step"><h3>Овощи</h3><p>Помидоры и огурцы режем на свежий салат.</p></div>
-      <div class="step"><h3>Лук</h3><p>С него начинается большой казан.</p></div>
-      <div class="step"><h3>Курица</h3><p>Обжариваем, пока не появится корочка.</p></div>
-      <div class="step"><h3>Морковь</h3><p>Режем соломкой и засыпаем прямо к курице.</p></div>
-      <div class="step"><h3>Рис</h3><p>Доходит на пару под плотной тканью.</p></div>
-      <div class="step"><h3>Контейнер</h3><p>Каждому своя порция: рис с курицей и салат.</p></div>
-      <div class="step"><h3>Каир</h3><p>И горячий ужин уезжает к тем, кто его ждёт.</p></div>
-    </div>
-  </div>
+<section id="s-questions" data-s="questions">
+<div class="wrap">
+<h1 tabindex="-1">Поститься или кормить?</h1>
+<p class="lead">Найдите себя в одном из трёх случаев.</p>
+<div class="who"><h3>Только восполнить пост</h3><ul><li>болели, но болезнь проходит</li><li>были в пути</li><li>женщина пропустила из-за месячных или послеродового кровотечения</li><li>беременная или кормящая боялась за себя</li></ul></div>
+<div class="who f"><h3>Только накормить</h3><ul><li>пожилой человек, которому пост не по силам</li><li>больной, чья болезнь уже не пройдёт</li></ul><p style="margin-top:12px">За каждый день один нуждающийся.</p></div>
+<div class="who"><h3>И восполнить, и накормить</h3><ul><li>беременная или кормящая не постилась из-за страха за ребёнка</li><li>человек без причины отложил восполнение до следующего Рамадана</li></ul></div>
+<p class="src">Кратко и своими словами по книге шейха Салиха аль-Фаузана «Краткое изложение фикха», т.&nbsp;1, с.&nbsp;387–392. <a  href="https://shamela.ws/book/11811/376" target="_blank" rel="noopener">Открыть на арабском</a></p>
+<div class="stack"><a class="btn b1" href="#fidya">Посчитать фидью</a><a class="btn b2" href="https://t.me/Plove_gypt" target="_blank" rel="noopener">Спросить о своём случае</a></div>
+<h2>Как восполнять пост</h2>
+<p class="src" style="margin-top:8px">По той же книге аль-Фаузана</p>
+<details><summary>До какого времени нужно успеть?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>До следующего Рамадана. Лучше не тянуть и восполнить пораньше. Кто пока откладывает, должен твёрдо намереваться это сделать.</p></details>
+<details><summary>Нужно ли поститься подряд?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Подряд лучше, но можно и с перерывами. Если до Рамадана осталось ровно столько дней, сколько вы должны, поститесь уже без перерывов.</p></details>
+<details><summary>Не успел до следующего Рамадана. Что теперь?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Сначала поститесь наступивший Рамадан, потом восполняете долг.</p><p>Если была уважительная причина, больше ничего не нужно. Если причины не было, вместе с постом кормят одного нуждающегося за каждый день.</p></details>
+<details><summary>Почему пожилым можно не восполнять?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Они не могут поститься ни сейчас, ни потом. Поэтому Аллах облегчил им и заменил пост кормлением.</p><p>«А тем, которые способны поститься с трудом, следует в искупление накормить бедняка». Коран, 2:184, перевод Кулиева.</p></details>
+<details><summary>Сколько еды нужно на один день?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Половина са обычной в этой местности еды на одного нуждающегося. Са — это старая мера объёма.</p></details>
+<details><summary>Человек умер, а дни остались<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Если он умер до следующего Рамадана или не мог восполнить по уважительной причине, на нём ничего нет.</p><p>Если откладывал без причины до следующего Рамадана, из его наследства кормят одного нуждающегося за каждый день.</p></details>
+<h2>Если вы болеете</h2>
+<p class="src" style="margin-top:8px">По ответам шейха Сулеймана ар-Рухайли. <a  href="https://t.me/plovegypt/124" target="_blank" rel="noopener">Полный текст в канале</a></p>
+<details><summary>У меня диабет или астма. Поститься?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Спросите врача. Если лекарства можно перенести на ночь и пост не навредит, поститься обязательно.</p><p>Если врач говорит, что пост навредит, поститься нельзя.</p></details>
+<details><summary>Болезнь постоянная. Что делать?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Накормить одного нуждающегося за каждый день. Восполнять пост не нужно.</p></details>
+<details><summary>Пост не вредит, но очень тяжело<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Лучше не поститься, а восполнить потом, когда станет легче.</p></details>
+<details><summary>Летом нельзя, а зимой можно<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Восполните той же зимой, не откладывая на годы. Поститься вопреки запрету врача нельзя.</p></details>
+<details><summary>Когда можно кормить?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Каждый день, в конце месяца сразу за все дни или в начале Рамадана, если болезнь уже есть.</p></details>
+<details><summary>Выздоровел через несколько лет<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Прошлые дни восполнять не нужно: вы уже накормили за них. Дальше поститесь, если можете.</p></details>
+<h2>Фидья и каффара</h2>
+<details><summary>Можно отдать фидью сразу за весь месяц?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Да. Её можно отдать за все дни вместе, одному нуждающемуся или нескольким.</p><p>Шейх Ибн Баз, «Нур аля ад-дарб», т. 16, с. 132.</p></details>
+<details><summary>Можно отдать каффару за клятву одному человеку?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Нет, нужны именно десять человек.</p><p>Коран, 5:89. Постоянный комитет по фатвам, т. 23, с. 16.</p></details>
+<details><summary>Моего случая здесь нет<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Напишите нам. Чего не знаем сами, спросим у более знающих и ответим вам лично.</p></details>
+</div>
 </section>
-
-<section id="ramadan">
-  <div class="wrap">
-    <h2>С каждым Рамаданом столов больше</h2>
-    <p class="lead" style="margin-top:26px">С января 2025 года мы раздали больше 4000 порций. Самый большой вечер был 17 марта 2026: 76 ифтаров.</p>
-    <div class="years">
-      <div class="yr y1"><strong>600</strong><span>Рамадан 2025</span></div>
-      <div class="yr y2"><strong>811</strong><span>Рамадан 2026</span></div>
-      <div class="yr y3"><strong>Запись открыта</strong><span>Рамадан 2027<br>300 ₽ за ифтар</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="order" style="padding-top:0">
-  <div class="wrap">
-    <h2>Что можно заказать</h2>
-    <div class="kinds">
-      <div class="kind"><h3>Фидья</h3><p>Для пожилых и тех, чья болезнь уже не пройдёт. За каждый пропущенный день поста кормят одного нуждающегося.</p><b>280 ₽ за день</b></div>
-      <div class="kind"><h3>Каффара за клятву</h3><p>Накормить десять нуждающихся. Именно десять человек, каждому своя порция.</p><b>2 800 ₽</b></div>
-      <div class="kind"><h3>Садака</h3><p>Любое число порций от себя, от родителей, от семьи.</p><b>от 280 ₽</b></div>
-      <div class="kind"><h3>Ифтар в Рамадан</h3><p>Рис с курицей, салат, вода и финики для того, кто постился весь день.</p><b>300 ₽</b></div>
-    </div>
-
-    <div class="calc" id="calc">
-      <div>
-        <h3>Посчитать сумму</h3>
-        <div class="seg" role="group" aria-label="Что заказать">
-          <button type="button" data-k="f" aria-pressed="true">Фидья</button><button type="button" data-k="k" aria-pressed="false">Каффара</button><button type="button" data-k="s" aria-pressed="false">Садака</button><button type="button" data-k="i" aria-pressed="false">Ифтар</button>
-        </div>
-        <div class="cnt"><label for="n" id="nl">Пропущенных дней</label>
-          <div class="stp"><button type="button" id="mi" aria-label="Меньше"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></button><input id="n" type="number" inputmode="numeric" min="1" max="999" value="10"><button type="button" id="pl" aria-label="Больше"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l6-6 6 6"/></svg></button></div></div>
-        <p class="hint" id="hint"></p>
-      </div>
-      <div>
-        <div class="sum" aria-live="polite"><small id="what"></small><span id="total"></span></div>
-        <div class="row"><a class="btn b1 go" id="tg" href="https://t.me/Plove_gypt" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b2 go" href="https://ig.me/m/fidya.kaffara" target="_blank" rel="noopener">Заказать в Instagram</a></div>
-        <p class="hint" id="note" role="status">В Telegram заявка уже будет в сообщении. Для Instagram она скопируется: вставьте её и отправьте.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="reports" style="padding-top:0">
-  <div class="wrap">
-    <h2>Декабрь, три готовки, 188 порций</h2>
-    <p class="lead" style="margin-top:26px">Дата, фото или видео, число порций. Так выглядит каждый отчёт в Telegram.</p>
-    <div class="reps">
-      <a class="rep" href="https://t.me/plovegypt/410" target="_blank" rel="noopener"><img src="media/r0612.jpg" alt="Контейнеры с рисом и салат в пакетах, готовка 6 декабря" loading="lazy"><strong>62 порции</strong><span>6 декабря 2026</span></a>
-      <a class="rep" href="https://t.me/plovegypt/438" target="_blank" rel="noopener"><img src="media/r1212.jpg" alt="Готовые порции, готовка 12 декабря" loading="lazy"><strong>65 порций</strong><span>12 декабря 2026</span></a>
-      <a class="rep" href="https://t.me/plovegypt/449" target="_blank" rel="noopener"><img src="media/r2012.jpg" alt="Готовые порции, готовка 20 декабря" loading="lazy"><strong>61 порция</strong><span>20 декабря 2026</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="review">
-  <div class="wrap">
-    <h2 style="margin-bottom:clamp(32px,5vw,60px)">Сообщение после ужина</h2>
-    <div class="bub"><p>Такая сытная большая порция, а главное, как вкуснооо</p><p>Я и то ужинала, но перед твоим пловом не устояла и половину съела</p></div>
-    <p class="from">Написала та, кому досталась порция. Январь 2025, имя не публикуем.</p>
-  </div>
-</section>
-
-<section id="trust">
-  <div class="wrap trust">
-    <div class="pic"><img src="media/bags.jpg" alt="Готовые порции перед раздачей" loading="lazy"></div>
-    <div>
-      <h2>Мы работаем на доверие</h2>
-      <div class="fact key"><h3>Реквизиты только лично</h3><p>Отправляем их сами: в директ @fidya.kaffara или в Telegram @plovegypt. На сайте и в комментариях номеров карт нет. Если вам прислал их кто-то другой, это не мы. Напишите нам, и мы проверим.</p></div>
-      <div class="fact"><h3>Отчёт после каждой готовки</h3><p>Дата, фото или видео, число порций и на что они пошли: фидья, каффара, садака.</p></div>
-      <div class="fact"><h3>Без лиц</h3><p>Человеку не должно быть неловко за то, что ему помогли. Поэтому в кадре руки, еда и пакеты.</p></div>
-      <div class="fact"><h3>Говорим, если не нужно платить</h3><p>Можете восполнить пост сами? Тогда фидья его не заменит, и мы так и скажем.</p></div>
-      <div class="fact"><h3>Мужчинам отвечает брат, женщинам сестра</h3><p>Можно спокойно спросить о своём случае. Чего не знаем сами, уточняем у более знающих.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="how" style="padding-top:0">
-  <div class="wrap">
-    <h2>Как заказать</h2>
-    <ol>
-      <li><h3>Напишите нам</h3><p>В директ Instagram или в личные сообщения Telegram.</p></li>
-      <li><h3>Скажите, что нужно</h3><p>Фидья, каффара, садака или ифтар, и сколько порций. Реквизиты пришлём в ответ.</p></li>
-      <li><h3>Получите отчёт</h3><p>С датой готовки, видео и числом порций.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <h2 style="margin-bottom:clamp(32px,5vw,60px)">Частые вопросы</h2>
-    <details><summary>Кому положена фидья?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Пожилому человеку, которому пост не по силам, и больному, чья болезнь уже не пройдёт. За каждый день он кормит одного нуждающегося. Тот, кто может восполнить пост, восполняет его.</p><small>Коран, 2:184. Аль-Бухари, 4505.</small></details>
-    <details><summary>Можно отдать фидью сразу за весь месяц?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Да. Её можно отдать за все дни вместе, одному нуждающемуся или нескольким.</p><small>Шейх Ибн Баз, «Нур аля ад-дарб», т. 16, с. 132.</small></details>
-    <details><summary>Что делать, если нарушил клятву?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Накормить или одеть десять нуждающихся. Кто не может ни того, ни другого, постится три дня. Еду за десятерых нельзя отдать одному человеку.</p><small>Коран, 5:89. Постоянный комитет по фатвам, т. 23, с. 16.</small></details>
-    <details><summary>Мой случай сложнее. Что делать?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Уточните свой случай у нас: мы спросим у более знающих и ответим вам лично.</p></details>
-  </div>
-</section>
-
-<section class="end" id="write">
-  <div class="wrap">
-    <h2>Кого накормим сегодня?</h2>
-    <p class="lead">Напишите, что нужно и сколько порций. Ответим лично.</p>
-    <div class="row"><a class="btn b1" href="https://ig.me/m/fidya.kaffara" target="_blank" rel="noopener">Написать в Instagram</a><a class="btn b2" href="https://t.me/plovegypt?direct" target="_blank" rel="noopener">Написать в Telegram</a></div>
-    <footer><a href="https://www.instagram.com/fidya.kaffara/" target="_blank" rel="noopener">Instagram @fidya.kaffara</a><a href="https://t.me/plovegypt" target="_blank" rel="noopener">Telegram @plovegypt</a><span>Каир, Египет</span></footer>
-  </div>
+<section id="s-pay" data-s="pay">
+<div class="wrap">
+<h1 tabindex="-1">Оплата</h1>
+<p class="lead">Понимаем, что переводить деньги в другую страну бывает тревожно. Поэтому выбирайте способ, который вам удобен.</p>
+<div class="rows"><div><span>Карта или СБП</span></div><div><span>Bybit, внутренний перевод по ID</span></div><div><span>Другой способ: напишите, подберём</span></div></div>
+<div class="card dark"><h3>Реквизиты только лично</h3><p>Пришлём их сами: в Telegram @Plove_gypt, в сообщениях канала @plovegypt или в Instagram @fidya.kaffara. На сайте и в комментариях номеров карт нет.</p><p>Реквизиты прислал кто-то другой? Это не мы. Не переводите и напишите нам.</p></div>
+<h2>Как заказать</h2>
+<ol class="next"><li>Выберите, что вам нужно, и число порций.</li><li>Нажмите «Заказать в Telegram». Заявка уже будет в сообщении.</li><li>Отправьте её. В ответ пришлём реквизиты.</li></ol>
+<div class="stack"><a class="btn b1" href="#home">Выбрать и посчитать</a></div>
+</div>
 </section>
 </main>
-
+<footer><div class="wrap"><a  href="https://t.me/Plove_gypt" target="_blank" rel="noopener">Telegram: @Plove_gypt</a><a  href="https://www.instagram.com/fidya.kaffara/" target="_blank" rel="noopener">Instagram: @fidya.kaffara</a><a  href="https://t.me/plovegypt" target="_blank" rel="noopener">Канал с отчётами: @plovegypt</a><span>Каир, Египет</span></div></footer>
 <script>
 (function(){
-  var $=function(s){return document.querySelector(s)}, all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function show(box,i){all('video',box).forEach(function(v,k){
-    var on=k===i; v.classList.toggle('on',on);
-    if((on||k===i+1)&&!v.src&&v.dataset.src){v.src=v.dataset.src}
-    if(on&&!calm){var p=v.play();if(p)p.catch(function(){})}else if(!on)v.pause();
-  })}
-  // первый экран: три кадра по очереди
-  var hs=$('#hs'),h=0; if(!calm)setInterval(function(){if(document.hidden)return;h=(h+1)%3;show(hs,h)},4600);
-  // путь порции
-  var ps=$('#ps'),st=all('.step'),cur=-1;
-  function pick(){var m=innerWidth>860?innerHeight*.5:innerHeight*.72,b=0,d=1e9;st.forEach(function(s,i){var r=s.getBoundingClientRect(),q=Math.abs((innerWidth>860?r.top+r.height/2:r.top+70)-m);if(q<d){d=q;b=i}});if(b!==cur){cur=b;st.forEach(function(s,i){s.classList.toggle('on',i===b)});show(ps,b)}}
-  addEventListener('scroll',function(){requestAnimationFrame(pick)},{passive:true});addEventListener('resize',pick);pick();
-  // калькулятор
-  var K={f:['Пропущенных дней',280,'Фидья','Фидья подходит, если поститься нельзя из-за возраста или болезни, которая не пройдёт. Можете поститься? Тогда восполните дни постом.',10],
-         k:['Нарушенных клятв',2800,'Каффара за клятву','За одну клятву кормят десять нуждающихся: 10 порций по 280 ₽.',1],
-         s:['Порций',280,'Садака','Рис с курицей и салат. В сумму уже входят продукты, работа повара, упаковка и раздача.',5],
-         i:['Ифтаров',300,'Ифтар, Рамадан 2027','Рис с курицей, салат, вода и финики. Раздаём в Рамадан, запись уже открыта.',10]},k='f',n=$('#n');
+  var $=function(s,r){return (r||document).querySelector(s)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var TG='https://t.me/Plove_gypt',IG='https://ig.me/m/fidya.kaffara',S=all('[data-s]'),T=document.title,first=true;
+  // экраны: один открыт, остальные скрыты
+  function go(){var h=location.hash.slice(1),s=S.filter(function(x){return x.dataset.s===h})[0]||S[0],home=s===S[0];
+    S.forEach(function(x){x.hidden=x!==s});$('#back').hidden=home;$('#brand').hidden=!home;
+    document.title=home?T:$('h1',s).textContent+' | Фидья и каффара';
+    if(!first){scrollTo(0,0);$('h1',s).focus({preventScroll:true})}first=false}
+  var steps=0,going=false;addEventListener('hashchange',function(){steps=Math.max(0,steps+(going?-1:1));going=false;go()});
+  $('#back').onclick=function(e){if(steps>0){e.preventDefault();going=true;history.back()}};
+  // расчёт и заявка
+  var K={f:['Пропущенных дней',280,'Фидья',10,[5,10,30]],k:['Нарушенных клятв',2800,'Каффара за клятву',1,[]],s:['Порций',280,'Садака',5,[1,5,10]],i:['Ифтаров',300,'Ифтар, Рамадан 2027',10,[1,10,30]]};
   function word(x,a){var d=x%10,h=x%100;return a[(h>10&&h<20)?2:d===1?0:(d>1&&d<5)?1:2]}
-  function amount(){return Math.min(999,Math.max(1,parseInt(n.value,10)||1))}
-  function names(c){return k==='f'?c+' '+word(c,['день','дня','дней']):k==='k'?c+' '+word(c,['клятва','клятвы','клятв'])+', '+c*10+' порций':k==='s'?c+' '+word(c,['порция','порции','порций']):c+' '+word(c,['ифтар','ифтара','ифтаров'])}
-  function money(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽'}
-  function order(){return 'Ассаляму алейкум! Хочу заказать. '+K[k][2]+': '+names(amount())+', '+money(amount()*K[k][1])+'.'}
-  function draw(){var c=amount();$('#tg').href='https://t.me/Plove_gypt?text='+encodeURIComponent(order().replace(/\u00a0/g,' '));$('#nl').textContent=K[k][0];$('#hint').textContent=K[k][3];$('#what').textContent=K[k][2]+': '+names(c);$('#total').textContent=money(c*K[k][1])}
-  all('.seg button').forEach(function(b){b.onclick=function(){k=b.dataset.k;n.value=K[k][4];all('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()}});
-  $('#mi').onclick=function(){n.value=Math.max(1,amount()-1);draw()};$('#pl').onclick=function(){n.value=Math.min(999,amount()+1);draw()};
-  n.oninput=draw;n.onblur=function(){n.value=amount();draw()};draw();
-  // заказ: заявка копируется, ссылка сама открывает переписку
-  function copy(t){
-    var a=document.createElement('textarea'),ok=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
-    try{ok=document.execCommand('copy')}catch(e){}a.remove();
-    if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){$('#note').textContent='Скопируйте заявку: '+t});
-    else if(!ok)$('#note').textContent='Скопируйте заявку: '+t;
-    return ok}
-  all('.go').forEach(function(b){b.addEventListener('click',function(){
-    n.value=amount();draw();
-    if(copy(order()))$('#note').textContent=b.id==='tg'?'Заявка уже в сообщении, осталось отправить. Если её там нет, вставьте: она скопирована.':'Заявка скопирована. В переписке вставьте её и отправьте.'})});
+  function names(k,c){return k==='f'?c+' '+word(c,['день','дня','дней']):k==='k'?c+' '+word(c,['клятва','клятвы','клятв'])+', '+c*10+' порций':k==='s'?c+' '+word(c,['порция','порции','порций']):c+' '+word(c,['ифтар','ифтара','ифтаров'])}
+  function money(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
+  function copy(t){var a=document.createElement('textarea'),ok=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+    try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+  function ar(p){return '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>'}
+  all('[data-calc]').forEach(function(box){var k=box.dataset.calc,c=K[k];
+    box.className='card';
+    box.innerHTML='<div class="cnt"><label for="n-'+k+'">'+c[0]+'</label><div class="stp"><button type="button" class="mi" aria-label="Меньше">'+ar('M4 7l6 6 6-6')+'</button><input id="n-'+k+'" type="number" inputmode="numeric" min="1" max="999" value="'+c[3]+'"><button type="button" class="pl" aria-label="Больше">'+ar('M4 13l6-6 6 6')+'</button></div></div>'
+      +(c[4].length?'<div class="quick">'+c[4].map(function(q){return '<button type="button" data-q="'+q+'">'+names(k,q)+'</button>'}).join('')+'</div>':'')
+      +'<div class="sum" aria-live="polite"><small></small><span></span></div><div class="stack"><a class="btn b1 tg" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b2 ig" target="_blank" rel="noopener" href="'+IG+'">Заказать в Instagram</a></div><p class="note" role="status">В Telegram заявка уже будет в сообщении. Для Instagram она скопируется: вставьте её и отправьте.</p>';
+    var n=$('input',box),note=$('.note',box);
+    function v(){return Math.min(999,Math.max(1,parseInt(n.value,10)||1))}
+    function text(){return 'Ассаляму алейкум! Хочу заказать. '+c[2]+': '+names(k,v())+', '+money(v()*c[1])+'.'}
+    function draw(){$('.sum small',box).textContent=c[2]+': '+names(k,v());$('.sum span',box).textContent=money(v()*c[1]).replace(/ /g,'\u00a0');$('.tg',box).href=TG+'?text='+encodeURIComponent(text());
+      all('.quick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.q===v())})}
+    function set(x){n.value=x;n.value=v();draw()}
+    $('.mi',box).onclick=function(){set(v()-1||1)};$('.pl',box).onclick=function(){set(v()+1)};
+    all('.quick button',box).forEach(function(b){b.onclick=function(){set(b.dataset.q)}});
+    n.oninput=draw;n.onblur=function(){set(v())};
+    $('.tg',box).addEventListener('click',function(){set(v());note.textContent=copy(text())?'Заявка уже в сообщении, осталось отправить. Если её там нет, вставьте: она скопирована.':'Заявка уже в сообщении, осталось отправить.'});
+    $('.ig',box).addEventListener('click',function(){set(v());var t=text();note.textContent=copy(t)?'Заявка скопирована. В переписке вставьте её и отправьте.':'Напишите нам в переписке: '+t});
+    draw()});
+  // видео грузим, только когда его видно
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){var m=x.target;
+    if(x.isIntersecting){if(!m.src)m.src=m.dataset.src;if(calm)m.controls=true;else{var p=m.play();if(p)p.catch(function(){})}}else if(m.src)m.pause()})},{threshold:.5});
+    all('.film video').forEach(function(m){io.observe(m)})}
+  go();
 })();
 </script>
 </body>
