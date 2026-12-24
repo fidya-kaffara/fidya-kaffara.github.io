@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Фидья, каффара и ифтары в Каире</title>
 <meta name="description" content="Готовим и раздаём еду нуждающимся студентам и семьям в Каире. Фидья, каффара, садака и ифтары на Рамадан 2027. Отчёт после каждой готовки.">
-<link rel="canonical" href="https://halid148895.github.io/fidya-kaffara/">
+<link rel="canonical" href="https://fidya-kaffara.github.io/">
 <meta property="og:title" content="Вы отправляете 280 ₽. В Каире кто-то ужинает.">
 <meta property="og:description" content="Фидья, каффара, садака и ифтары. Отчёт после каждой готовки.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://halid148895.github.io/fidya-kaffara/">
-<meta property="og:image" content="https://halid148895.github.io/fidya-kaffara/media/box.jpg">
+<meta property="og:url" content="https://fidya-kaffara.github.io/">
+<meta property="og:image" content="https://fidya-kaffara.github.io/media/box.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -269,7 +269,8 @@ details small{display:block;margin-top:10px;font-size:15px;color:#8b6c4c}
       </div>
       <div>
         <div class="sum" aria-live="polite"><small id="what"></small><span id="total"></span></div>
-        <div class="row"><button class="btn b1" type="button" id="copy">Скопировать заявку</button><a class="btn b2" href="#write">Куда отправить</a></div>
+        <div class="row"><a class="btn b1 go" href="https://t.me/plovegypt?direct" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b2 go" href="https://ig.me/m/fidya.kaffara" target="_blank" rel="noopener">Заказать в Instagram</a></div>
+        <p class="hint" id="note" role="status">Заявка скопируется сама. В переписке вставьте её и отправьте.</p>
       </div>
     </div>
   </div>
@@ -368,10 +369,17 @@ details small{display:block;margin-top:10px;font-size:15px;color:#8b6c4c}
   all('.seg button').forEach(function(b){b.onclick=function(){k=b.dataset.k;n.value=K[k][4];all('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()}});
   $('#mi').onclick=function(){n.value=Math.max(1,amount()-1);draw()};$('#pl').onclick=function(){n.value=Math.min(999,amount()+1);draw()};
   n.oninput=draw;n.onblur=function(){n.value=amount();draw()};draw();
-  $('#copy').onclick=function(){var b=this,t='Ассаляму алейкум! Хочу заказать. '+K[k][2]+': '+names(amount())+', '+money(amount()*K[k][1])+'.';
-    function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать заявку'},2200)}
-    function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){prompt('Скопируйте заявку:',t)}a.remove()}
-    if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old()};
+  // заказ: заявка копируется, ссылка сама открывает переписку
+  function copy(t){
+    var a=document.createElement('textarea'),ok=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
+    try{ok=document.execCommand('copy')}catch(e){}a.remove();
+    if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){$('#note').textContent='Скопируйте заявку: '+t});
+    else if(!ok)$('#note').textContent='Скопируйте заявку: '+t;
+    return ok}
+  all('.go').forEach(function(b){b.addEventListener('click',function(){
+    n.value=amount();draw();
+    var t='Ассаляму алейкум! Хочу заказать. '+K[k][2]+': '+names(amount())+', '+money(amount()*K[k][1])+'.';
+    if(copy(t))$('#note').textContent='Заявка скопирована. В переписке вставьте её и отправьте.'})});
 })();
 </script>
 </body>
