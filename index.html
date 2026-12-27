@@ -15,16 +15,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/real-hero.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="media/hero-800.avif" media="(max-width:759px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="media/hero-960.avif" media="(min-width:760px)" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap" rel="stylesheet"></noscript>
 <style>
+@font-face{font-family:OnestF;font-weight:400 600;src:local('Arial'),local('ArialMT'),local('Roboto');size-adjust:105%}
+@font-face{font-family:OnestF;font-weight:700 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold');size-adjust:101%}
 :root{--sand:#F6ECDA;--sand2:#EBDABB;--paper:#FFFBF2;--ink:#3B2516;--soft:#6E5238;--date:#5A3A22;--deep:#2C1A0E;--honey:#C9973F;--line:rgba(90,58,34,.2);
- --disp:Onest,system-ui,sans-serif;--body:Onest,system-ui,-apple-system,sans-serif;--r:28px;color-scheme:light}
+ --disp:Onest,OnestF,system-ui,sans-serif;--body:Onest,OnestF,system-ui,sans-serif;--r:28px;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--sand);color:var(--ink);font:500 18px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img,video{display:block;max-width:100%}
+img,video{display:block;max-width:100%}picture{display:contents}
 a{color:inherit}
 h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(38px,6vw,60px)}h1:focus{outline:0}
@@ -151,17 +155,17 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 <div>
 <div class="hero"><div class="in"><h1 tabindex="-1">Готовим и&nbsp;раздаём еду нуждающимся от&nbsp;вашего имени</h1>
 <p class="lead">Если не&nbsp;можете поститься, нарушили клятву или хотите дать милостыню. Каир, с&nbsp;января 2025, больше 4500&nbsp;порций</p></div>
-<figure><img src="media/real-hero.webp" alt="Готовые порции, выпечка, сок и вода для ифтара" width="960" height="1130"><figcaption>Ифтар 13 марта 2026, 64 порции</figcaption></figure></div>
+<figure><picture><source media="(max-width:759px)" type="image/avif" srcset="media/hero-800.avif"><source type="image/avif" srcset="media/hero-960.avif"><img src="media/real-hero.webp" alt="Готовые порции, выпечка, сок и вода для ифтара" width="960" height="1130" fetchpriority="high" style="background:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACwBQCdASoYABwAPxFws1MsJaSisBgIAYAiCWYAnTNVwShhyw03/bE5MuLj44bBE8BSwHzDiwAA+fS0YboyMHj6mV267hNlWx/lJYuGq3aMiFN4BvBbp8mlzBXkigpHZh5NSN4x88J4SKp/PeE0LVj/XN7WFOt9QMyAThs03mNYVf0MUP2cwGIlzlRn4GcpRR0u/Cr5LT9w/WhbiZ77tNClelEPNOnBiESN4WWveCG+iEEfIsQ3eG+aWFnqxK7jq2/kzm9gPt82WnreTMkYDVB/DuyBjy6Y+gAAAA==) center/cover"></picture><figcaption>Ифтар 13 марта 2026, 64 порции</figcaption></figure></div>
 <div class="wide"><h2>Выберите свой случай</h2>
 <div class="pick">
-<a class="c1" href="#fidya"><img src="media/card-fidya.webp" alt="" width="780" height="600"><strong>Не&nbsp;можете поститься?</strong><span>Возраст или болезнь, которая не&nbsp;пройдёт</span><em>280&nbsp;₽ за день</em><i>фидья</i></a>
-<a class="c2" href="#kaffara"><img src="media/card-kaffara.webp" alt="" width="780" height="600"><strong>Нарушили клятву?</strong><span>Накормите десять нуждающихся</span><em>2&nbsp;800&nbsp;₽</em><i>каффара</i></a>
-<a class="c3" href="#sadaka"><img src="media/card-sadaka.webp" alt="" width="780" height="600"><strong>Хотите дать милостыню?</strong><span>От&nbsp;себя, родителей или семьи</span><em>от 280&nbsp;₽</em><i>садака</i></a>
-<a class="c4" href="#iftar"><img src="media/card-iftar.webp" alt="" width="780" height="600"><strong>Накормить постящегося</strong><span>Ужин в&nbsp;Рамадан 2027</span><em>300&nbsp;₽</em><i>ифтар</i></a>
+<a class="c1" href="#fidya"><picture><source type="image/avif" srcset="media/card-fidya-500.avif"><img src="media/card-fidya.webp" alt="" width="780" height="600" decoding="async" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJZgCdMoADUe+piuiaI3ghuN4A+OFCfPsed86WseR1Tlwba8YvRGp8RmUEj5J5YHiHvi3BJk4AjWvtEfBG/gRtoKJrpJv+ObljYpnNLWPa+5FFyWozi3EqOCnVTQQA) center/cover"></picture><strong>Не&nbsp;можете поститься?</strong><span>Возраст или болезнь, которая не&nbsp;пройдёт</span><em>280&nbsp;₽ за день</em><i>фидья</i></a>
+<a class="c2" href="#kaffara"><picture><source type="image/avif" srcset="media/card-kaffara-500.avif"><img src="media/card-kaffara.webp" alt="" width="780" height="600" decoding="async" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJaACdMoABxXWFJ0Ozx5Br6YAAzjeoJm/7ZJUgoub21mkJKx/SmEQYqUhCB2tAS7NIWGZGywvgNtEFRcxrEj9aXSpNKxe37GLxVd9uZcZjCIcFa8AAAA==) center/cover"></picture><strong>Нарушили клятву?</strong><span>Накормите десять нуждающихся</span><em>2&nbsp;800&nbsp;₽</em><i>каффара</i></a>
+<a class="c3" href="#sadaka"><picture><source type="image/avif" srcset="media/card-sadaka-500.avif"><img src="media/card-sadaka.webp" alt="" width="780" height="600" decoding="async" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoUAA8APxFysFAsJqSisAgBgCIJYgCdMoAC+a9x8n7eXJIAAP7Jx+u23iU0vo4EHVDXt2oOolbLpk4533n072xqKlXQ1605uYOhFHJa/QQ0003/M3dF8Gv4c+De9nZAIkghiWzoEwAAAA==) center/cover"></picture><strong>Хотите дать милостыню?</strong><span>От&nbsp;себя, родителей или семьи</span><em>от 280&nbsp;₽</em><i>садака</i></a>
+<a class="c4" href="#iftar"><picture><source type="image/avif" srcset="media/card-iftar-500.avif"><img src="media/card-iftar.webp" alt="" width="780" height="600" decoding="async" style="background:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJbACdMoR3ACoRZ9VTZ30BemAA/ok8hvJOTgM+EmJaY50kuPWLaNo6qLN9h2Htuzvuc0EXVbJfaZ5GFFzVIOXkWTDGjVjiV3aIu73nd/ZvecdQy2co9sFTMam2A1p7qfncpWPeKEA/yaxbFSn+e11qziCUAAAA) center/cover"></picture><strong>Накормить постящегося</strong><span>Ужин в&nbsp;Рамадан 2027</span><em>300&nbsp;₽</em><i>ифтар</i></a>
 </div>
 <div class="tiles">
-<a href="#about"><img src="media/about.webp" alt="Готовые порции рядами на нашей кухне" loading="lazy"><strong>Кто мы</strong><span>Больше 4500 порций с января 2025. Загляните к нам на кухню</span></a>
-<a href="#reports"><img src="media/r1212.jpg" alt="Порции, готовка 12 декабря" loading="lazy"><strong>Отчёты</strong><span>Сколько раздали и когда</span></a>
+<a href="#about"><picture><source type="image/avif" srcset="media/about-760.avif"><img src="media/about.webp" alt="Готовые порции рядами на нашей кухне" loading="lazy" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJQBOmUFH/tv8BPNBkMiUKRgAA/e9ydp/ghRm6lIh1FjrjpsJYw60Jg8nXLT/pZ3iD37PesjV/zTbsY+YzjZaB1IwQs89d71JUV/Tc2pxGisyQlNlwaUT2933nD/msq76gAA==) center/cover"></picture><strong>Кто мы</strong><span>Больше 4500 порций с января 2025. Загляните к нам на кухню</span></a>
+<a href="#reports"><picture><source type="image/avif" srcset="media/r1212-600.avif"><img src="media/r1212.jpg" alt="Порции, готовка 12 декабря" loading="lazy" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQABAABABoJQBOgCHfI5K012gA/rIKuzXWap4fHfy0UOrG3w+jPmh3gwCTVcUG2sIbt3ghgFIEOjgwgLPMoPEz2gAAAA==) center/cover"></picture><strong>Отчёты</strong><span>Сколько раздали и когда</span></a>
 </div>
 <nav class="menu" aria-label="Полезное">
 <a href="#prices"><span><strong>Цены</strong><span>Сколько стоит порция и что в неё входит</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a>
@@ -172,7 +176,7 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 </section>
 <section id="s-fidya" data-s="fidya">
 <div class="wrap">
-<div class="top c1"><img src="media/card-fidya.webp" alt="" loading="lazy"></div><h1 tabindex="-1">Не&nbsp;можете поститься?</h1>
+<div class="top c1"><picture><source type="image/avif" srcset="media/card-fidya-780.avif"><img src="media/card-fidya.webp" alt="" loading="lazy" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJZgCdMoADUe+piuiaI3ghuN4A+OFCfPsed86WseR1Tlwba8YvRGp8RmUEj5J5YHiHvi3BJk4AjWvtEfBG/gRtoKJrpJv+ObljYpnNLWPa+5FFyWozi3EqOCnVTQQA) center/cover"></picture></div><h1 tabindex="-1">Не&nbsp;можете поститься?</h1>
 <p class="lead">За каждый пропущенный день кормят одного нуждающегося. Это называется <b>фидья</b>. Она для пожилых и тех, чья болезнь уже не&nbsp;пройдёт</p>
 <div class="calc" data-calc="f"></div><div class="menu" style="margin-top:28px"><a href="#questions"><span><strong>Не уверены, что это ваш случай?</strong><span>Если можете поститься, дни восполняют постом. Проверьте свой случай</span></span><svg class="ch" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l7 7-7 7"/></svg></a></div>
 <h2>Что будет дальше</h2>
@@ -181,7 +185,7 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 </section>
 <section id="s-kaffara" data-s="kaffara">
 <div class="wrap">
-<div class="top c2"><img src="media/card-kaffara.webp" alt="" loading="lazy"></div><h1 tabindex="-1">Нарушили клятву?</h1>
+<div class="top c2"><picture><source type="image/avif" srcset="media/card-kaffara-780.avif"><img src="media/card-kaffara.webp" alt="" loading="lazy" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJaACdMoABxXWFJ0Ozx5Br6YAAzjeoJm/7ZJUgoub21mkJKx/SmEQYqUhCB2tAS7NIWGZGywvgNtEFRcxrEj9aXSpNKxe37GLxVd9uZcZjCIcFa8AAAA==) center/cover"></picture></div><h1 tabindex="-1">Нарушили клятву?</h1>
 <p class="lead">Тогда кормят десять нуждающихся. Это называется <b>каффара</b>. Каждому своя порция, поэтому одна клятва: 10&nbsp;порций</p>
 <div class="calc" data-calc="k"></div><div style="height:8px"></div><details><summary>А если нет возможности накормить?<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Можно одеть десять нуждающихся. Кто не может ни накормить, ни одеть, постится три дня.</p><p>Коран, 5:89.</p></details><details><summary>Каффара за близость днём в Рамадан<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary><p>Порядок такой: освободить раба. Если это невозможно, поститься два месяца подряд. Если и это не по силам, накормить 60 нуждающихся. Пропущенный день тоже восполняют.</p><p>60 порций: 16&nbsp;800&nbsp;₽. Напишите нам, посчитаем вместе. Аль-Бухари, 1936. Муслим, 1111.</p></details>
 <h2>Что будет дальше</h2>
@@ -190,7 +194,7 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 </section>
 <section id="s-sadaka" data-s="sadaka">
 <div class="wrap">
-<div class="top c3"><img src="media/card-sadaka.webp" alt="" loading="lazy"></div><h1 tabindex="-1">Хотите дать милостыню?</h1>
+<div class="top c3"><picture><source type="image/avif" srcset="media/card-sadaka-780.avif"><img src="media/card-sadaka.webp" alt="" loading="lazy" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoUAA8APxFysFAsJqSisAgBgCIJYgCdMoAC+a9x8n7eXJIAAP7Jx+u23iU0vo4EHVDXt2oOolbLpk4533n072xqKlXQ1605uYOhFHJa/QQ0003/M3dF8Gv4c+De9nZAIkghiWzoEwAAAA==) center/cover"></picture></div><h1 tabindex="-1">Хотите дать милостыню?</h1>
 <p class="lead">Добровольная милостыня называется <b>садака</b>. Любое число порций: от&nbsp;себя, от&nbsp;родителей, от&nbsp;семьи. Горячая еда для семей и студентов в&nbsp;Каире</p>
 <div class="calc" data-calc="s"></div>
 <h2>Что будет дальше</h2>
@@ -199,7 +203,7 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 </section>
 <section id="s-iftar" data-s="iftar">
 <div class="wrap">
-<div class="top c4"><img src="media/card-iftar.webp" alt="" loading="lazy"></div><h1 tabindex="-1">Накормить постящегося</h1>
+<div class="top c4"><picture><source type="image/avif" srcset="media/card-iftar-780.avif"><img src="media/card-iftar.webp" alt="" loading="lazy" style="background:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJbACdMoR3ACoRZ9VTZ30BemAA/ok8hvJOTgM+EmJaY50kuPWLaNo6qLN9h2Htuzvuc0EXVbJfaZ5GFFzVIOXkWTDGjVjiV3aIu73nd/ZvecdQy2co9sFTMam2A1p7qfncpWPeKEA/yaxbFSn+e11qziCUAAAA) center/cover"></picture></div><h1 tabindex="-1">Накормить постящегося</h1>
 <p class="lead">Ужин после дня поста называется <b>ифтар</b>. Рис с курицей, салат, вода и финики. Запись на Рамадан 2027 уже открыта</p>
 <div class="calc" data-calc="i"></div><p class="src">«Кто накормит постящегося, получит такую же награду, как он». Ат-Тирмизи, 807</p>
 <h2>Что будет дальше</h2>
@@ -212,7 +216,7 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 <p class="lead">С января 2025 года кормим нуждающихся в Каире: готовим горячую еду и раздаём её семьям и студентам. Раздали больше 4500 порций.</p>
 <p class="lead">Кормим от&nbsp;вашего имени: если не&nbsp;можете поститься (фидья), нарушили клятву (каффара), хотите дать милостыню (садака) или накормить постящегося (ифтар)</p>
 <h2>Как мы готовим</h2>
-<div class="film"><figure><video data-src="media/p1.mp4" poster="media/p1.jpg" preload="none" muted loop playsinline></video><figcaption><b>Овощи</b>Помидоры и огурцы режем на свежий салат</figcaption></figure><figure><video data-src="media/p2.mp4" poster="media/p2.jpg" preload="none" muted loop playsinline></video><figcaption><b>Лук</b>С него начинается большой казан</figcaption></figure><figure><video data-src="media/p3.mp4" poster="media/p3.jpg" preload="none" muted loop playsinline></video><figcaption><b>Курица</b>Обжариваем, пока не появится корочка</figcaption></figure><figure><video data-src="media/p4.mp4" poster="media/p4.jpg" preload="none" muted loop playsinline></video><figcaption><b>Морковь</b>Режем соломкой и засыпаем прямо к курице</figcaption></figure><figure><video data-src="media/p5.mp4" poster="media/p5.jpg" preload="none" muted loop playsinline></video><figcaption><b>Рис</b>Доходит на пару под плотной тканью</figcaption></figure><figure><video data-src="media/p6.mp4" poster="media/p6.jpg" preload="none" muted loop playsinline></video><figcaption><b>Контейнер</b>Каждому своя порция: рис с курицей и салат</figcaption></figure><figure><video data-src="media/p7.mp4" poster="media/p7.jpg" preload="none" muted loop playsinline></video><figcaption><b>Каир</b>И горячий ужин уезжает к тем, кто его ждёт</figcaption></figure></div>
+<div class="film"><figure><video data-src="media/p1.mp4" data-poster="media/p1.jpg" preload="none" muted loop playsinline></video><figcaption><b>Овощи</b>Помидоры и огурцы режем на свежий салат</figcaption></figure><figure><video data-src="media/p2.mp4" data-poster="media/p2.jpg" preload="none" muted loop playsinline></video><figcaption><b>Лук</b>С него начинается большой казан</figcaption></figure><figure><video data-src="media/p3.mp4" data-poster="media/p3.jpg" preload="none" muted loop playsinline></video><figcaption><b>Курица</b>Обжариваем, пока не появится корочка</figcaption></figure><figure><video data-src="media/p4.mp4" data-poster="media/p4.jpg" preload="none" muted loop playsinline></video><figcaption><b>Морковь</b>Режем соломкой и засыпаем прямо к курице</figcaption></figure><figure><video data-src="media/p5.mp4" data-poster="media/p5.jpg" preload="none" muted loop playsinline></video><figcaption><b>Рис</b>Доходит на пару под плотной тканью</figcaption></figure><figure><video data-src="media/p6.mp4" data-poster="media/p6.jpg" preload="none" muted loop playsinline></video><figcaption><b>Контейнер</b>Каждому своя порция: рис с курицей и салат</figcaption></figure><figure><video data-src="media/p7.mp4" data-poster="media/p7.jpg" preload="none" muted loop playsinline></video><figcaption><b>Каир</b>И горячий ужин уезжает к тем, кто его ждёт</figcaption></figure></div>
 <h2>Как мы работаем</h2>
 <div class="fact"><h3>Показываем каждую готовку</h3><p>Дата, фото или видео, число порций и на что они пошли</p></div>
 <div class="fact"><h3>Говорим, если платить не нужно</h3><p>Можете восполнить пост сами? Тогда деньги его не заменят, и мы так и скажем</p></div>
@@ -245,9 +249,9 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 <div class="yrs" style="margin-top:20px"><a  href="https://t.me/plovegypt/118" target="_blank" rel="noopener"><strong>600</strong><span>Рамадан 2025</span></a><a  href="https://t.me/plovegypt/298" target="_blank" rel="noopener"><strong>811</strong><span>Рамадан 2026</span></a></div>
 <p class="lead">Самый большой вечер был 17 марта 2026: 76 ифтаров</p>
 <h2>Декабрь 2026, четыре готовки, 249 порций</h2>
-<div class="reps"><a  href="https://t.me/plovegypt" target="_blank" rel="noopener"><img src="media/r2612.jpg" alt="Готовые порции и салат, готовка 26 декабря" loading="lazy"><strong>61 порция</strong><span>26 декабря 2026</span></a><a href="https://t.me/plovegypt/449" target="_blank" rel="noopener"><img src="media/r2012.jpg" alt="Готовые порции, готовка 20 декабря" loading="lazy"><strong>61 порция</strong><span>20 декабря 2026</span></a>
-<a href="https://t.me/plovegypt/438" target="_blank" rel="noopener"><img src="media/r1212.jpg" alt="Готовые порции, готовка 12 декабря" loading="lazy"><strong>65 порций</strong><span>12 декабря 2026</span></a>
-<a href="https://t.me/plovegypt/410" target="_blank" rel="noopener"><img src="media/r0612.jpg" alt="Контейнеры с рисом и салат в пакетах, готовка 6 декабря" loading="lazy"><strong>62 порции</strong><span>6 декабря 2026</span></a></div>
+<div class="reps"><a  href="https://t.me/plovegypt" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="media/r2612-600.avif"><img src="media/r2612.jpg" alt="Готовые порции и салат, готовка 26 декабря" loading="lazy"></picture><strong>61 порция</strong><span>26 декабря 2026</span></a><a href="https://t.me/plovegypt/449" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="media/r2012-600.avif"><img src="media/r2012.jpg" alt="Готовые порции, готовка 20 декабря" loading="lazy"></picture><strong>61 порция</strong><span>20 декабря 2026</span></a>
+<a href="https://t.me/plovegypt/438" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="media/r1212-600.avif"><img src="media/r1212.jpg" alt="Готовые порции, готовка 12 декабря" loading="lazy"></picture><strong>65 порций</strong><span>12 декабря 2026</span></a>
+<a href="https://t.me/plovegypt/410" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="media/r0612-600.avif"><img src="media/r0612.jpg" alt="Контейнеры с рисом и салат в пакетах, готовка 6 декабря" loading="lazy"></picture><strong>62 порции</strong><span>6 декабря 2026</span></a></div>
 <div class="stack"><a class="btn b2" href="https://t.me/plovegypt" target="_blank" rel="noopener">Все отчёты в канале</a></div>
 </div>
 </section>
@@ -335,7 +339,9 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
     draw()});
   // видео грузим, только когда его видно
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){var m=x.target;
+  function ps(m){if(m.dataset.poster){m.poster=m.dataset.poster;delete m.dataset.poster}}
+  if('IntersectionObserver' in window){var ip=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){ps(x.target);ip.unobserve(x.target)}})},{rootMargin:'300px'});all('.film video').forEach(function(m){ip.observe(m)});
+    var io=new IntersectionObserver(function(e){e.forEach(function(x){var m=x.target;
     if(x.isIntersecting){if(!m.src)m.src=m.dataset.src;if(calm)m.controls=true;else{var p=m.play();if(p)p.catch(function(){})}}else if(m.src)m.pause()})},{threshold:.5});
     all('.film video').forEach(function(m){io.observe(m)})}
   go();
