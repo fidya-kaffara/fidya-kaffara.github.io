@@ -291,18 +291,18 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
 <h1 tabindex="-1">Оплата</h1>
 <p class="lead">Понимаем, что переводить деньги в другую страну бывает тревожно. Поэтому выбирайте способ, который вам удобен</p>
 <div class="rows"><div><span>Карта или СБП</span></div><div><span>Bybit, внутренний перевод по ID</span></div><div><span>Другой способ: напишите, подберём</span></div></div>
-<div class="card dark"><h3>Реквизиты только лично</h3><p>Пришлём их сами: в Telegram @Plove_gypt, в сообщениях канала @plovegypt или в Instagram @fidya.kaffara. На сайте и в комментариях номеров карт нет.</p><p>Реквизиты прислал кто-то другой? Это не мы. Не переводите и напишите нам</p></div>
+<div class="card dark"><h3>Реквизиты только лично</h3><p>Пришлём их сами: в Telegram @Plove_gypt, в WhatsApp +966&nbsp;53&nbsp;909&nbsp;2785, в сообщениях канала @plovegypt или в Instagram @fidya.kaffara. На сайте и в комментариях номеров карт нет.</p><p>Реквизиты прислал кто-то другой? Это не мы. Не переводите и напишите нам</p></div>
 <h2>Как заказать</h2>
-<ol class="next"><li>Выберите, что вам нужно, и число порций</li><li>Нажмите «Заказать в Telegram». Заявка уже будет в сообщении</li><li>Отправьте её. В ответ пришлём реквизиты</li></ol>
+<ol class="next"><li>Выберите, что вам нужно, и число порций</li><li>Нажмите «Заказать в Telegram» или «Заказать в WhatsApp». Заявка уже будет в сообщении</li><li>Отправьте её. В ответ пришлём реквизиты</li></ol>
 <div class="stack"><a class="btn b1" href="#home">Выбрать и посчитать</a></div>
 </div>
 </section>
 </main>
-<footer><div class="wrap"><a  href="https://t.me/Plove_gypt" target="_blank" rel="noopener">Telegram: @Plove_gypt</a><a  href="https://www.instagram.com/fidya.kaffara/" target="_blank" rel="noopener">Instagram: @fidya.kaffara</a><a  href="https://t.me/plovegypt" target="_blank" rel="noopener">Канал с отчётами: @plovegypt</a><span>Каир, Египет</span></div></footer>
+<footer><div class="wrap"><a  href="https://t.me/Plove_gypt" target="_blank" rel="noopener">Telegram: @Plove_gypt</a><a  href="https://wa.me/966539092785" target="_blank" rel="noopener">WhatsApp: +966&nbsp;53&nbsp;909&nbsp;2785</a><a  href="https://www.instagram.com/fidya.kaffara/" target="_blank" rel="noopener">Instagram: @fidya.kaffara</a><a  href="https://t.me/plovegypt" target="_blank" rel="noopener">Канал с отчётами: @plovegypt</a><span>Каир, Египет</span></div></footer>
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-  var TG='https://t.me/Plove_gypt',IG='https://ig.me/m/fidya.kaffara',S=all('[data-s]'),T=document.title,first=true;
+  var TG='https://t.me/Plove_gypt',IG='https://ig.me/m/fidya.kaffara',WA='https://wa.me/966539092785',S=all('[data-s]'),T=document.title,first=true;
   // экраны: один открыт, остальные скрыты
   function go(){var h=location.hash.slice(1),s=S.filter(function(x){return x.dataset.s===h})[0]||S[0],home=s===S[0];
     S.forEach(function(x){x.hidden=x!==s});document.body.className=home?'home':'';$('#back').hidden=home;$('#brand').hidden=!home;
@@ -312,8 +312,8 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
   $('#back').onclick=function(e){if(steps>0){e.preventDefault();going=true;history.back()}};
   // расчёт и заявка
   var HI='Ассаляму алейкум ва рахматуллахи ва баракатух';
-  all('a[href="'+TG+'"]').forEach(function(a){a.href=TG+'?text='+encodeURIComponent(HI+'! ')});
-  var K={f:['Пропущенных дней',280,'Фидья',10,[5,10,30],'фидью'],k:['Нарушенных клятв',2800,'Каффара за клятву',1,[],'каффару за клятву'],s:['Порций',280,'Садака',5,[1,5,10],'садаку'],i:['Ифтаров',300,'Ифтар, Рамадан 2027',10,[1,10,30],'ифтар на Рамадан 2027']};
+  [TG,WA].forEach(function(u){all('a[href="'+u+'"]').forEach(function(a){a.href=u+'?text='+encodeURIComponent(HI+'! ')})});
+  var K={f:['Пропущенных дней',280,'За пропущенные дни',10,[5,10,30],'еду для нуждающихся за пропущенные дни поста (фидья)'],k:['Нарушенных клятв',2800,'За нарушенную клятву',1,[],'еду для нуждающихся за нарушенную клятву (каффара)'],s:['Порций',280,'Садака',5,[1,5,10],'садаку'],i:['Ифтаров',300,'Ужин постящимся, Рамадан 2027',10,[1,10,30],'ифтар на Рамадан 2027']};
   function word(x,a){var d=x%10,h=x%100;return a[(h>10&&h<20)?2:d===1?0:(d>1&&d<5)?1:2]}
   function names(k,c){return k==='f'?c+' '+word(c,['день','дня','дней']):k==='k'?c+' '+word(c,['клятва','клятвы','клятв'])+', '+c*10+' порций':k==='s'?c+' '+word(c,['порция','порции','порций']):c+' '+word(c,['ифтар','ифтара','ифтаров'])}
   function money(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
@@ -324,17 +324,17 @@ footer .wrap{display:grid;gap:12px}footer a{text-underline-offset:5px}
     box.className='card';
     box.innerHTML='<div class="cnt"><label for="n-'+k+'">'+c[0]+'</label><div class="stp"><button type="button" class="mi" aria-label="Меньше">'+ar('M4 7l6 6 6-6')+'</button><input id="n-'+k+'" type="number" inputmode="numeric" min="1" max="999" value="'+c[3]+'"><button type="button" class="pl" aria-label="Больше">'+ar('M4 13l6-6 6 6')+'</button></div></div>'
       +(c[4].length?'<div class="quick">'+c[4].map(function(q){return '<button type="button" data-q="'+q+'">'+names(k,q)+'</button>'}).join('')+'</div>':'')
-      +'<div class="sum" aria-live="polite"><small></small><span></span></div><div class="stack"><a class="btn b1 tg" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b2 ig" target="_blank" rel="noopener" href="'+IG+'">Заказать в Instagram</a></div><p class="note" role="status">В Telegram заявка уже будет в сообщении. Для Instagram она скопируется: вставьте её и отправьте.</p>';
+      +'<div class="sum" aria-live="polite"><small></small><span></span></div><div class="stack"><a class="btn b1 tg" target="_blank" rel="noopener">Заказать в Telegram</a><a class="btn b1 wa" target="_blank" rel="noopener">Заказать в WhatsApp</a><a class="btn b2 ig" target="_blank" rel="noopener" href="'+IG+'">Заказать в Instagram</a></div><p class="note" role="status">В Telegram и WhatsApp заявка уже будет в сообщении. Для Instagram она скопируется: вставьте её и отправьте.</p>';
     var n=$('input',box),note=$('.note',box);
     function v(){return Math.min(999,Math.max(1,parseInt(n.value,10)||1))}
     function text(){return HI+'! Хочу заказать '+c[5]+': '+names(k,v())+', '+money(v()*c[1])}
-    function draw(){$('.sum small',box).textContent=c[2]+': '+names(k,v());$('.sum span',box).textContent=money(v()*c[1]).replace(/ /g,'\u00a0');$('.tg',box).href=TG+'?text='+encodeURIComponent(text());
+    function draw(){$('.sum small',box).textContent=c[2]+': '+names(k,v());$('.sum span',box).textContent=money(v()*c[1]).replace(/ /g,'\u00a0');$('.tg',box).href=TG+'?text='+encodeURIComponent(text());$('.wa',box).href=WA+'?text='+encodeURIComponent(text());
       all('.quick button',box).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.q===v())})}
     function set(x){n.value=x;n.value=v();draw()}
     $('.mi',box).onclick=function(){set(v()-1||1)};$('.pl',box).onclick=function(){set(v()+1)};
     all('.quick button',box).forEach(function(b){b.onclick=function(){set(b.dataset.q)}});
     n.oninput=draw;n.onblur=function(){set(v())};
-    $('.tg',box).addEventListener('click',function(){set(v());note.textContent=copy(text())?'Заявка уже в сообщении, осталось отправить. Если её там нет, вставьте: она скопирована.':'Заявка уже в сообщении, осталось отправить.'});
+    all('.tg,.wa',box).forEach(function(b){b.addEventListener('click',function(){set(v());note.textContent=copy(text())?'Заявка уже в сообщении, осталось отправить. Если её там нет, вставьте: она скопирована.':'Заявка уже в сообщении, осталось отправить.'})});
     $('.ig',box).addEventListener('click',function(){set(v());var t=text();note.textContent=copy(t)?'Заявка скопирована. В переписке вставьте её и отправьте.':'Напишите нам в переписке: '+t});
     draw()});
   // видео грузим, только когда его видно
