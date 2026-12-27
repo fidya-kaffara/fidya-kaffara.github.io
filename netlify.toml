@@ -1,0 +1,12 @@
+# Сайт без сборки: Netlify просто раздаёт файлы
+[build]
+  publish = "."
+  command = ""
+  # новая версия выходит, только когда изменилась сама страница: на бесплатном тарифе выпусков мало
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- index.html netlify.toml"
+
+# фото и видео телефон хранит месяц; новое фото всегда под новым именем
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
